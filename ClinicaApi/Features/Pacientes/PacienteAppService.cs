@@ -52,41 +52,44 @@ namespace ClinicaApi.Features.Pacientes
         }
 
 
-        public void PostPaciente(Paciente paciente)
+        public String PostPaciente(Paciente paciente)
         {
             string error = domain.Validar(paciente);
-            if (error != null) throw new Exception(error);
+            if (error != null) return(error);
             pacientes.Add(paciente);
+            return null;
 
         }
 
-        public void PutPelicula(Paciente paciente)
+        public String PutPaciente(Paciente paciente)
         {
 
             Paciente? pacienteExistente = pacientes.Where(x => x.Id == paciente.Id).FirstOrDefault();
 
             if (pacienteExistente == null)
             {
-                throw new Exception("Paciente no encontrado");
+                return ("Paciente no encontrado");
             }
             string error = domain.Validar(paciente);
-            if (error != null) throw new Exception(error);
+            if (error != null) return (error);
 
             pacienteExistente.Nombre = paciente.Nombre;
             pacienteExistente.dni = paciente.dni;
             pacienteExistente.fechaNacimiento = paciente.fechaNacimiento;
             pacienteExistente.numero = paciente.numero;
+            return null;
 
         }
 
-        public void deletePaciente(int id)
+        public String DeletePaciente(int id)
         {
             Paciente? pacienteExistente = pacientes.Where(x => x.Id == id).FirstOrDefault();
             if (pacienteExistente == null)
             {
-                throw new Exception("Paciente no encontrado");
+                return ("Paciente no encontrado");
             }
             pacientes.Remove(pacienteExistente);
+            return null;
         }
 
     }
